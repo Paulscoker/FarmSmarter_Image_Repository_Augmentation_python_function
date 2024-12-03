@@ -13,7 +13,7 @@ load_dotenv()
 app = Flask(__name__)
 
 @app.route('/rotate-image-left', methods=['POST'])
-def rotate_image_endpoint():
+def rotate_image_left_endpoint():
     try:
         # Get JSON data from the request
         data = request.get_json()
@@ -39,7 +39,7 @@ def rotate_image_endpoint():
     
     
 @app.route('/rotate-image-right', methods=['POST'])
-def rotate_image_endpoint():
+def rotate_image_right_endpoint():
     try:
         # Get JSON data from the request
         data = request.get_json()
@@ -64,7 +64,7 @@ def rotate_image_endpoint():
     
       
 @app.route('/darker-image', methods=['POST'])
-def rotate_image_endpoint():
+def darker_image_endpoint():
     try:
         # Get JSON data from the request
         data = request.get_json()
@@ -88,7 +88,7 @@ def rotate_image_endpoint():
     
     
 @app.route('/lighter-image', methods=['POST'])
-def rotate_image_endpoint():
+def lighter_image_endpoint():
     try:
         # Get JSON data from the request
         data = request.get_json()
@@ -112,7 +112,7 @@ def rotate_image_endpoint():
     
     
 @app.route('/rotate-image-flip', methods=['POST'])
-def rotate_image_endpoint():
+def rotate_image_flip_endpoint():
     try:
         # Get JSON data from the request
         data = request.get_json()
@@ -136,7 +136,7 @@ def rotate_image_endpoint():
     
     
 @app.route('/image-salt-pepper', methods=['POST'])
-def rotate_image_endpoint():
+def salt_image_endpoint():
     try:
         # Get JSON data from the request
         data = request.get_json()
