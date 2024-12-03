@@ -1,6 +1,10 @@
 from flask import Flask, request, jsonify
 from rotateLeft import rotate_image_left
+from dotenv import load_dotenv
+import os
 
+# Load environment variables from the .env file
+load_dotenv()
 app = Flask(__name__)
 
 @app.route('/rotate-image-left', methods=['POST'])
@@ -26,5 +30,9 @@ def rotate_image_endpoint():
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
 
+# if __name__ == "__main__":
+#     app.run(debug=True)
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5000))  # Get the port from the environment variable or default to 5000
+    app.run(debug=True, port=port)
